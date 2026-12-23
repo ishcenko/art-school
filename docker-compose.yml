@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/art-school
+    volumes: [uploads:/app/uploads]
+    depends_on: [mongo]
+volumes:
+  mongo-data:
+  uploads:
